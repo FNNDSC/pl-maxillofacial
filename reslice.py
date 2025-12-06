@@ -25,7 +25,6 @@ def reslice():
     first = ds_list[0]
     spacing_y, spacing_x = [float(x) for x in first.PixelSpacing]
     spacing_z = float(getattr(first, "SpacingBetweenSlices", getattr(first, "SliceThickness", 1.0)))
-    # spacing_z = 2
 
     stack = np.stack([ds.pixel_array for ds in ds_list], axis=0)  # (z, y, x)
 
